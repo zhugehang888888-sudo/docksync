@@ -1,0 +1,20 @@
+services:
+  docksync:
+    image: ghcr.io/zhugehang888888-sudo/docksync:latest
+    container_name: docksync
+    restart: unless-stopped
+    # 内外端口一致，外部端口可通过 PORT 环境变量自定义，例如 PORT=8888 docker compose up -d
+    ports:
+      - "${PORT:-9999}:${PORT:-9999}"
+    environment:
+      TZ: Asia/Shanghai
+      PORT: ${PORT:-9999}
+      APP_PORT: ${PORT:-9999}
+      DATA_DIR: /data
+      HOST_DAEMON_JSON: /host/etc/docker/daemon.json
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/data
+      - /etc/docker/daemon.json:/host/etc/docker/daemon.json:ro
